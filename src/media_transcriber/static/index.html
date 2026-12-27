@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0d14">
+  <title>Media Transcriber Workbench</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2l2-7 3 14 3-11 2 8 2-4h4"/></symbol>
+    <symbol id="i-workspace" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM9 5v14M9 10h11"/></symbol>
+    <symbol id="i-source" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="i-jobs" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14M3 7h.01M3 12h.01M3 17h.01"/></symbol>
+    <symbol id="i-capture" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12M8 11l4 4 4-4M5 19h14"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.4 1a7 7 0 0 0-2.1-1.2L14 3h-4l-.4 2.7a7 7 0 0 0-2.1 1.2l-2.4-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.4-1a7 7 0 0 0 2.1 1.2L10 21h4l.4-2.7a7 7 0 0 0 2.1-1.2l2.4 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 17V5M8 9l4-4 4 4M5 19h14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><path d="M7 7h10v10H7z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h5"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><path d="M4 6h11v12H4zM15 10l5-3v10l-5-3"/></symbol>
+    <symbol id="i-app" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 20 4.5-1 10-10-3.5-3.5-10 10zM13.5 7l3.5 3.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M18 10a7 7 0 0 0-12-3L4 12M6 14a7 7 0 0 0 12 3l2-5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="1"/><path d="M16 8V5H5v11h3"/></symbol>
+  </svg>
+
+  <div id="app" class="app-shell">
+    <aside class="sidebar">
+      <div class="brand" title="Media Transcriber Workbench">
+        <span class="brand-mark"><svg><use href="#i-wave"></use></svg></span>
+        <span class="brand-copy"><strong>Transcriber</strong><small>Media workbench</small></span>
+      </div>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <button class="nav-item is-active" data-view="workspace"><svg><use href="#i-workspace"></use></svg><span>Workspace</span></button>
+        <button class="nav-item" data-view="jobs"><svg><use href="#i-jobs"></use></svg><span>Processing jobs</span><em id="activeJobCount" hidden>0</em></button>
+        <button class="nav-item" data-view="capture"><svg><use href="#i-capture"></use></svg><span>Live capture</span></button>
+        <button class="nav-item" data-view="exports"><svg><use href="#i-export"></use></svg><span>Export center</span></button>
+        <button class="nav-item" data-view="system"><svg><use href="#i-settings"></use></svg><span>System</span></button>
+      </nav>
+
+      <section class="session-nav">
+        <div class="section-label"><span>Sessions</span><button id="newSessionIcon" class="icon-button compact" title="New session"><svg><use href="#i-plus"></use></svg></button></div>
+        <div id="sessionList" class="session-list" aria-live="polite"></div>
+      </section>
+
+      <div class="sidebar-footer">
+        <div class="local-status"><span class="status-dot"></span><div><strong>Local workspace</strong><small id="footerStatus">Connecting…</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <div class="topbar-title">
+          <button id="mobileMenu" class="icon-button mobile-only" aria-label="Open navigation"><svg><use href="#i-workspace"></use></svg></button>
+          <div>
+            <input id="sessionTitle" class="session-title-input" value="Loading workspace" aria-label="Session title">
+            <p id="sessionMeta">Preparing local database…</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <label class="button secondary upload-button" for="fileInput"><svg><use href="#i-upload"></use></svg>Import media</label>
+          <input id="fileInput" type="file" multiple accept="audio/*,video/*,.m4b,.mkv,.flac,.wav,.mp3,.mp4,.webm" hidden>
+          <button id="newSessionButton" class="button primary"><svg><use href="#i-plus"></use></svg>New session</button>
+        </div>
+      </header>
+
+      <section id="workspaceView" class="view is-visible">
+        <div class="workspace-layout">
+          <aside class="source-panel panel">
+            <div class="panel-heading">
+              <div><span class="eyebrow">Isolated tracks</span><h2>Sources</h2></div>
+              <button id="refreshSources" class="icon-button" title="Refresh sources"><svg><use href="#i-refresh"></use></svg></button>
+            </div>
+            <div id="sourceList" class="source-list"></div>
+            <label for="fileInput" class="source-dropzone" id="sourceDropzone">
+              <svg><use href="#i-upload"></use></svg>
+              <strong>Drop media here</strong>
+              <span>Audio, audiobook, song, speech, or video</span>
+            </label>
+          </aside>
+
+          <section class="transcript-panel panel">
+            <div class="transcript-toolbar">
+              <div class="toolbar-left">
+                <div class="source-heading">
+                  <span id="sourceKindIcon" class="source-icon"><svg><use href="#i-file"></use></svg></span>
+                  <div><h2 id="activeSourceName">Select a source</h2><p id="activeSourceMeta">Import media or open the seeded demo.</p></div>
+                </div>
+              </div>
+              <div class="toolbar-right">
+                <div class="search-box"><svg><use href="#i-search"></use></svg><input id="transcriptSearch" type="search" placeholder="Search transcript" aria-label="Search transcript"><kbd>/</kbd></div>
+                <button id="sourceMenu" class="icon-button" title="Source actions"><svg><use href="#i-more"></use></svg></button>
+              </div>
+            </div>
+
+            <div class="timeline-card">
+              <div class="timeline-stats">
+                <div><span>Source clock</span><strong id="sourceClock">00:00:00.000</strong></div>
+                <div><span>Capture clock</span><strong id="captureClock">00:00:00.000</strong></div>
+                <div><span>Playback mapping</span><strong id="playbackMapping">1.00×</strong></div>
+                <div class="timeline-stat-right"><span>Transcript coverage</span><strong id="coverageMetric">0%</strong></div>
+              </div>
+              <div class="waveform-wrap">
+                <canvas id="waveform" width="1280" height="152" aria-label="Audio waveform"></canvas>
+                <div id="waveformEmpty" class="waveform-empty">Waveform appears after a source is selected</div>
+                <div id="playhead" class="playhead" hidden></div>
+              </div>
+              <div class="transport-row">
+                <button id="playButton" class="transport-button" aria-label="Play"><svg><use href="#i-play"></use></svg></button>
+                <div class="transport-time"><span id="currentTime">00:00</span><span>/</span><span id="totalTime">00:00</span></div>
+                <input id="seekBar" type="range" min="0" max="1000" value="0" aria-label="Seek media">
+                <select id="playbackRate" aria-label="Preview playback speed">
+                  <option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+                </select>
+                <audio id="audioPlayer" preload="metadata"></audio>
+              </div>
+            </div>
+
+            <div class="transcript-heading-row">
+              <div><h3>Transcript</h3><span id="segmentCount">0 segments</span></div>
+              <div class="transcript-actions">
+                <button id="copyTranscript" class="small-button"><svg><use href="#i-copy"></use></svg>Copy text</button>
+                <button id="refreshTranscript" class="small-button"><svg><use href="#i-refresh"></use></svg>Refresh</button>
+              </div>
+            </div>
+            <div id="transcriptList" class="transcript-list" aria-live="polite"></div>
+          </section>
+
+          <aside class="inspector-panel panel">
+            <div class="panel-heading"><div><span class="eyebrow">Processing profile</span><h2>Transcribe</h2></div><span id="engineState" class="status-chip neutral">Ready</span></div>
+
+            <div class="form-stack">
+              <label>Recognition engine<select id="engineSelect"></select></label>
+              <label>Model<select id="modelSelect"><option value="tiny">Tiny — fastest</option><option value="base">Base</option><option value="small" selected>Small — balanced</option><option value="medium">Medium</option><option value="large-v3">Large v3 — accurate</option><option value="turbo">Turbo</option></select></label>
+              <div class="field-grid">
+                <label>Language<input id="languageInput" type="text" placeholder="Auto detect" maxlength="16"></label>
+                <label>Acquired at<select id="acquiredRate"><option value="1">1.00×</option><option value="1.25">1.25×</option><option value="1.5">1.50×</option><option value="1.75">1.75×</option><option value="2">2.00×</option><option value="2.5">2.50×</option><option value="3">3.00×</option><option value="4">4.00×</option></select></label>
+              </div>
+              <label class="toggle-row"><span><strong>Normalize accelerated audio</strong><small>Apply inverse tempo before recognition</small></span><input id="normalizeSpeed" type="checkbox" checked><i></i></label>
+              <label class="toggle-row"><span><strong>Voice activity filter</strong><small>Skip silence where supported</small></span><input id="vadFilter" type="checkbox" checked><i></i></label>
+              <div class="field-grid">
+                <label>Chunk duration (seconds)<input id="chunkDuration" type="number" min="30" max="7200" value="900"></label>
+                <label>Chunk overlap (seconds)<input id="chunkOverlap" type="number" min="0" max="1800" value="10"></label>
+              </div>
+              <label>Maximum automatic attempts<input id="maxChunkAttempts" type="number" min="1" max="20" value="2"></label>
+              <label class="toggle-row"><span><strong>Resume compatible work</strong><small>Continue accepted chunk lineages when options match</small></span><input id="resumeLineage" type="checkbox" checked><i></i></label>
+              <label class="toggle-row"><span><strong>Force new lineage</strong><small>Start a separate durable transcript attempt</small></span><input id="forceNewLineage" type="checkbox"><i></i></label>
+              <label class="toggle-row"><span><strong>Retry failed or cancelled chunks</strong><small>Requeue only unfinished work explicitly</small></span><input id="retryFailedChunks" type="checkbox"><i></i></label>
+              <label>Domain vocabulary<textarea id="initialPrompt" rows="3" placeholder="Names, terminology, quotations, or expected vocabulary"></textarea></label>
+            </div>
+
+            <button id="transcribeButton" class="button primary full"><svg><use href="#i-wave"></use></svg>Transcribe selected source</button>
+            <p id="transcribeHelp" class="help-text">The built-in demo validates the workflow. Install the ML extra for real local recognition.</p>
+
+            <div class="inspector-divider"></div>
+            <div class="source-details">
+              <div class="section-label"><span>Source details</span></div>
+              <dl id="sourceDetails"><div><dt>Format</dt><dd>—</dd></div><div><dt>Duration</dt><dd>—</dd></div><div><dt>Audio</dt><dd>—</dd></div><div><dt>Track</dt><dd>—</dd></div></dl>
+              <div id="sourceRecovery" class="source-recovery" aria-live="polite"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="jobsView" class="view utility-view">
+        <div class="utility-header"><div><span class="eyebrow">Processing ledger</span><h1>Jobs</h1><p>Every transcription run, status transition, timing result, and failure remains visible.</p></div><button id="refreshJobs" class="button secondary"><svg><use href="#i-refresh"></use></svg>Refresh</button></div>
+        <div class="utility-card"><div id="jobsTable" class="jobs-table"></div></div>
+      </section>
+
+      <section id="captureView" class="view utility-view">
+        <div class="utility-header"><div><span class="eyebrow">Windows audio isolation</span><h1>Live capture</h1><p>Record applications, microphones, output endpoints, and the system mix as independent source tracks.</p></div><button id="refreshProcesses" class="button secondary"><svg><use href="#i-refresh"></use></svg>Scan processes</button></div>
+        <div class="capture-grid">
+          <div class="utility-card capture-setup">
+            <h2>New isolated audio track</h2>
+            <label>Capture source<select id="captureSourceType"><option value="application">Desktop application</option><option value="device_input">Input device / microphone</option><option value="device_output">Output device loopback</option><option value="system_mix">Default system mix</option></select></label>
+            <label id="processTargetRow">Application process<select id="processSelect"><option value="">Scan to select a process</option></select></label>
+            <label id="deviceTargetRow" hidden>Audio device<select id="deviceSelect"><option value="">Scan to select a device</option></select></label>
+            <label>Track name<input id="captureName" type="text" placeholder="Edge audiobook"></label>
+            <div class="field-grid"><label>Playback rate<select id="captureRate"><option value="1">1.00×</option><option value="1.5">1.50×</option><option value="2">2.00×</option><option value="3">3.00×</option></select></label><label id="processModeRow">Process isolation<select id="captureMode"><option value="include">Only this process tree</option><option value="exclude">Everything except this tree</option></select></label></div>
+            <button id="startCapture" class="button primary full"><svg><use href="#i-capture"></use></svg>Start isolated capture</button>
+            <div id="captureNotice" class="notice"><svg><use href="#i-info"></use></svg><p>Requires Windows 10 build 20348+ and GStreamer with the <code>wasapi2</code> plugin. The app reports a clear failure when the backend is unavailable.</p></div>
+          </div>
+          <div class="utility-card"><div class="card-title-row"><h2>Active captures</h2><span id="captureCapability" class="status-chip neutral">Checking</span></div><div id="activeCaptures" class="active-capture-list"></div></div>
+        </div>
+      </section>
+
+      <section id="exportsView" class="view utility-view">
+        <div class="utility-header"><div><span class="eyebrow">Portable output</span><h1>Export center</h1><p>Download corrected text with original-media timestamps and source provenance.</p></div></div>
+        <div class="export-grid" id="exportGrid"></div>
+      </section>
+
+      <section id="systemView" class="view utility-view">
+        <div class="utility-header"><div><span class="eyebrow">Runtime diagnostics</span><h1>System</h1><p>Check media tooling, recognition engines, capture support, and local storage.</p></div><button id="refreshSystem" class="button secondary"><svg><use href="#i-refresh"></use></svg>Recheck</button></div>
+        <div class="system-grid" id="systemGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="jobTray" class="job-tray" hidden>
+    <div class="job-tray-copy"><span class="processing-orb"></span><div><strong id="jobTrayTitle">Processing media</strong><small id="jobTrayMessage">Preparing audio…</small></div></div>
+    <div class="job-progress"><i id="jobProgressBar"></i></div><span id="jobProgressText">0%</span><button id="cancelActiveJob" class="icon-button" title="Cancel job"><svg><use href="#i-x"></use></svg></button>
+  </div>
+
+  <dialog id="sessionDialog" class="modal">
+    <form method="dialog" id="sessionForm">
+      <div class="modal-heading"><div><span class="eyebrow">New workspace</span><h2>Create a transcription session</h2></div><button class="icon-button" value="cancel" aria-label="Close"><svg><use href="#i-x"></use></svg></button></div>
+      <label>Session title<input id="newSessionTitle" type="text" required maxlength="160" placeholder="Audiobook research — August"></label>
+      <p>A session groups independently captured sources, clock mappings, transcript corrections, jobs, and exports.</p>
+      <div class="modal-actions"><button class="button secondary" value="cancel">Cancel</button><button id="createSessionSubmit" class="button primary" value="default">Create session</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="overwriteDialog" class="modal">
+    <form method="dialog">
+      <h2>Review correction replacement</h2>
+      <p id="overwriteDescription"></p>
+      <div class="modal-actions">
+        <button id="cancelOverwrite" class="button secondary" value="cancel" autofocus>Cancel</button>
+        <button class="button primary" value="replace">Replace these corrections</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="/assets/app.js"></script>
+</body>
+</html>
